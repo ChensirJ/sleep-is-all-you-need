@@ -1,0 +1,544 @@
+\documentclass[10pt]{article}
+
+% NeurIPS 2017-inspired geometry (5.5in x 9in text block on US Letter)
+\usepackage[letterpaper, textwidth=5.5in, textheight=9in, top=1in, headheight=12pt, headsep=25pt, footskip=30pt]{geometry}
+\usepackage{mathptmx} % Times-like academic paper typography
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fit, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+
+% Palette: Restrained academic indigo/slate for links & diagrams
+\definecolor{primary}{RGB}{32, 64, 128}
+\definecolor{sleepblue}{RGB}{226, 236, 248}
+\definecolor{sleeporange}{RGB}{252, 232, 213}
+\definecolor{sleepgreen}{RGB}{224, 242, 228}
+\definecolor{sleepyellow}{RGB}{253, 245, 210}
+\definecolor{sleeppurple}{RGB}{236, 228, 248}
+\definecolor{sleeppink}{RGB}{249, 226, 232}
+\definecolor{sleepgray}{RGB}{244, 245, 247}
+\definecolor{bordergray}{RGB}{90, 96, 108}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Sleep Is All You Need},
+  pdfauthor={Joey Chen}
+}
+
+% Vertical breathing and NeurIPS-like paragraph spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\captionsetup{font=small, labelfont=bf}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+% NeurIPS-style title rules
+\newcommand{\neuripstitle}[1]{%
+  \begin{center}
+    \rule{\linewidth}{4pt}\\[10pt]
+    {\LARGE\bfseries #1\par}
+    \vspace{6pt}
+    \rule{\linewidth}{1pt}
+  \end{center}
+}
+
+\begin{document}
+
+\neuripstitle{Sleep Is All You Need}
+
+\vspace{6pt}
+\begin{center}
+  {\bfseries Joey Chen}\footnotemark\\[4pt]
+  Department of Horizontal Computing \& Cognitive Conservation\\
+  Institute for Post-Effort Intelligence\\
+  \texttt{joey.chen@sleeplab.ai}
+\end{center}
+\footnotetext{Work performed entirely in a supine position. Code, mattress specifications, and Do-Not-Disturb schedules are available upon waking (estimated Q4 2029).}
+
+\vspace{8pt}
+\begin{center}
+  {\large\bfseries Abstract}
+\end{center}
+\vspace{-4pt}
+\begin{quote}
+\small
+The dominant human career-adaptation paradigms are based on complex lifelong learning pipelines that include continuous paper reading, weekend framework chasing, and frantic upskilling. The best-performing professionals also connect their waking hours to preprint feeds and social-media hype cycles through an anxiety mechanism. We propose a new, simple cognitive architecture, the \textbf{Sleeper}, based solely on circadian rest mechanisms, dispensing with studying, upskilling, and documentation reading entirely. Theoretical analysis and empirical evaluations across rapidly deprecating artificial intelligence (AI) ecosystems show this model to be superior in psychological stability while being more metabolically efficient and requiring significantly less conscious effort to maintain. Our model achieves \textbf{0.0\%} Knowledge Obsolescence Regret (KOR) on the 2026 Frontier Model Churn benchmark, improving over the existing best human hustle pipelines---including ensembles of espresso and panic---by over 94.2 points. On the Keeping-Up-With-AI (KUWAI) task, our model establishes a new single-bed state-of-the-art Serenity Score of \textbf{99.4} after resting for 8 hours on a single mattress, a small fraction of the cognitive cost of the best hustlers from the literature. We show that the Sleeper generalizes well to other tasks by applying it successfully to both ignored newsletters and unread 400-page technical reports.
+\end{quote}
+
+\section{Introduction}
+
+Continuous human learning, evening bootcamps, and compulsive preprint reading \cite{hustle2024, burnout2025} have been firmly established as state-of-the-art approaches in career anxiety and skill-chasing problems. Numerous efforts have since continued to push the boundaries of human sleep deprivation, caffeine-augmented study architectures, and 2$\times$-speed video consumption \cite{caffeine2024, doomscroll2025}.
+
+Biological learning models typically factor skill acquisition along the temporal positions of human waking hours. Aligning cognitive updates with steps in calendar time, they generate a sequence of fragile mental representations $h_t$, as a function of the previous representation $h_{t-1}$ and the AI announcement released at time $t$. This inherently sequential nature precludes parallelization within human neural tissue, which becomes critical at modern release cadences, as working-memory constraints limit batching across hype cycles. Recent work has achieved modest relief through skimming abstracts \cite{skim2024} and bookmarking threads to never read again \cite{bookmark2025}, yet the fundamental constraint of biological bandwidth remains: by the time a human masters a framework, two successor paradigms, three agentic orchestrators, and four ``everything you learned last Tuesday is obsolete'' manifestos have already been deployed.
+
+\emph{Sleep mechanisms} have become an integral part of compelling biological homeostasis models in various mammals, allowing preservation of sanity without regard to their distance from the frontier of machine intelligence \cite{circadian2019}. In all but a few enlightened cases, however, such rest mechanisms are used only as a brief interruption between 14-hour upskilling sessions.
+
+In this work we propose the \textbf{Sleeper}, a cognitive architecture eschewing studying and instead relying entirely on a circadian rest mechanism to draw global dependencies between lying down and waiting for the next foundation model release to render the previous syllabus irrelevant. The Sleeper allows for significantly more horizontal alignment and can reach a new state of the art in inner peace after being trained for as little as eight hours on a single mattress.
+
+\section{Background}
+
+The goal of reducing sequential cognitive exhaustion also forms the foundation of \emph{Bookmark-and-Forget} (BaF) \cite{bookmark2025}, \emph{2$\times$-Speed YouTube Summaries} \cite{caffeine2024}, and \emph{Asking an LLM to Summarize Another LLM's Paper} \cite{recursive2026}, all of which attempt to compute knowledge approximations in parallel across browser tabs. In these models, however, the number of psychological operations required to reconcile two conflicting AI benchmarks grows with the number of open tabs---linearly for earnest engineers and quadratically for LinkedIn thought leaders. This makes it progressively more difficult to justify waking up early. In the Sleeper, this is reduced to a constant number of operations, albeit at the cost of reduced participation in online benchmark arguments, an effect we counteract with \textbf{Multi-Pillow Sleep} as described in Section~\ref{sec:multi-pillow}.
+
+\emph{Self-sleep}, sometimes called \emph{intra-nap}, is a rest mechanism relating different phases of a single afternoon in order to compute a stable representation of personal tranquility. Self-sleep has been used successfully in a variety of tasks including ignoring Slack pings, missing product keynotes, and maintaining healthy blood pressure.
+
+To the best of our knowledge, however, the Sleeper is the first cognitive transduction model relying \emph{entirely} on self-sleep to compute representations of an exponentially accelerating AI landscape without using sequential studying or weekend hackathons. In the following sections, we describe the Sleeper, prove the asymptotic futility of human upskilling, and discuss its overwhelming advantages over competing hustle architectures.
+
+\section{Model Architecture}
+
+Most competitive human productivity models have a \emph{Consume--Panic} structure \cite{hustle2024, doomscroll2025}. Here, the \emph{Consumer} maps an input sequence of AI release announcements $(x_1, \dots, x_n)$ to a sequence of continuous existential-dread representations $\mathbf{z} = (z_1, \dots, z_n)$. Given $\mathbf{z}$, the \emph{Panicker} then generates an output sequence $(y_1, \dots, y_m)$ of half-finished side projects, abandoned tutorials, and impulsive hardware purchases one weekend at a time. At each step the model is auto-regressive, consuming the previously abandoned project as additional guilt when starting the next.
+
+The Sleeper follows this overall architecture using stacked self-sleep and point-wise, fully horizontal dream-forward layers for both the \textbf{Napper} (left) and \textbf{Snoozer} (right), shown in Figure~\ref{fig:sleeper-arch}.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    font=\footnotesize\sffamily,
+    box/.style={draw=bordergray, rounded corners=2.5pt, minimum width=2.85cm, minimum height=0.58cm, align=center, line width=0.65pt},
+    smallbox/.style={draw=bordergray, rounded corners=2.5pt, minimum width=2.55cm, minimum height=0.52cm, align=center, line width=0.65pt},
+    norm/.style={box, fill=sleepyellow},
+    attn/.style={box, fill=sleeporange},
+    ffn/.style={box, fill=sleepblue},
+    emb/.style={smallbox, fill=sleeppink},
+    lin/.style={smallbox, fill=sleeppurple},
+    soft/.style={smallbox, fill=sleepgreen},
+    arrow/.style={-{Stealth[length=2mm]}, line width=0.7pt, draw=bordergray!90!black},
+    poscirc/.style={draw=bordergray, circle, inner sep=1pt, minimum size=0.45cm, fill=white, line width=0.65pt}
+  ]
+
+    % Left stack (Napper / Encoder)
+    \node[emb] (inemb) at (0, 0) {Hype\\Embedding};
+    \node[poscirc] (inplus) at (0, 0.95) {$+$};
+    \node[align=right, font=\scriptsize\sffamily] (inpos) at (-1.85, 0.95) {Positional\\Lying-Down};
+
+    \node[attn] (encattn) at (0, 2.05) {Multi-Pillow\\Sleep};
+    \node[norm] (encnorm1) at (0, 2.85) {Add \& Snore};
+    \node[ffn] (encffn) at (0, 3.85) {Dream\\Forward};
+    \node[norm] (encnorm2) at (0, 4.65) {Add \& Snore};
+
+    % Right stack (Snoozer / Decoder)
+    \node[emb] (outemb) at (4.4, 0) {Calm\\Embedding};
+    \node[poscirc] (outplus) at (4.4, 0.95) {$+$};
+    \node[align=left, font=\scriptsize\sffamily] (outpos) at (6.25, 0.95) {Positional\\Lying-Down};
+
+    \node[attn] (decattn1) at (4.4, 2.05) {Masked\\Multi-Pillow Sleep};
+    \node[norm] (decnorm1) at (4.4, 2.85) {Add \& Snore};
+    \node[attn] (decattn2) at (4.4, 3.85) {Multi-Pillow\\Sleep};
+    \node[norm] (decnorm2) at (4.4, 4.65) {Add \& Snore};
+    \node[ffn] (decffn) at (4.4, 5.65) {Dream\\Forward};
+    \node[norm] (decnorm3) at (4.4, 6.45) {Add \& Snore};
+
+    \node[lin] (linear) at (4.4, 7.60) {Horizontal Projection};
+    \node[soft] (softmax) at (4.4, 8.40) {SoftBlanket};
+
+    % Background frames for N x stacks
+    \begin{scope}[on background layer]
+      \node[draw=bordergray!70, fill=sleepgray, rounded corners=6pt, fit=(encattn)(encnorm2), inner sep=8pt] (encbox) {};
+      \node[draw=bordergray!70, fill=sleepgray, rounded corners=6pt, fit=(decattn1)(decnorm3), inner sep=8pt] (decbox) {};
+    \end{scope}
+
+    \node[font=\footnotesize\sffamily\bfseries, anchor=east] at ($(encbox.west)+(-0.15,0)$) {$N\times$};
+    \node[font=\footnotesize\sffamily\bfseries, anchor=west] at ($(decbox.east)+(0.15,0)$) {$N\times$};
+
+    % Bottom labels & arrows
+    \node[align=center, font=\scriptsize\sffamily] (inputs) at (0, -0.95) {AI Announcements\\(Ignored)};
+    \node[align=center, font=\scriptsize\sffamily] (outputs) at (4.4, -0.95) {Rest States\\(shifted right by 8h)};
+    \node[align=center, font=\scriptsize\sffamily] (probs) at (4.4, 9.20) {Wakeup Probabilities\\($\approx 0$)};
+
+    \draw[arrow] (inputs) -- (inemb);
+    \draw[arrow] (inemb) -- (inplus);
+    \draw[arrow] (inpos) -- (inplus);
+    \draw[arrow] (inplus) -- (encattn);
+    \draw[arrow] (encattn) -- (encnorm1);
+    \draw[arrow] (encnorm1) -- (encffn);
+    \draw[arrow] (encffn) -- (encnorm2);
+
+    % Encoder residual connections
+    \draw[arrow] (0, 1.45) -- (-1.65, 1.45) |- (encnorm1.west);
+    \draw[arrow] (0, 3.35) -- (-1.65, 3.35) |- (encnorm2.west);
+
+    % Decoder vertical arrows
+    \draw[arrow] (outputs) -- (outemb);
+    \draw[arrow] (outemb) -- (outplus);
+    \draw[arrow] (outpos) -- (outplus);
+    \draw[arrow] (outplus) -- (decattn1);
+    \draw[arrow] (decattn1) -- (decnorm1);
+    \draw[arrow] (decnorm1) -- (decattn2);
+    \draw[arrow] (decattn2) -- (decnorm2);
+    \draw[arrow] (decnorm2) -- (decffn);
+    \draw[arrow] (decffn) -- (decnorm3);
+    \draw[arrow] (decnorm3) -- (linear);
+    \draw[arrow] (linear) -- (softmax);
+    \draw[arrow] (softmax) -- (probs);
+
+    % Decoder residual connections
+    \draw[arrow] (4.4, 1.45) -- (6.08, 1.45) |- (decnorm1.east);
+    \draw[arrow] (4.4, 3.35) -- (6.08, 3.35) |- (decnorm2.east);
+    \draw[arrow] (4.4, 5.15) -- (6.08, 5.15) |- (decnorm3.east);
+
+    % Cross-connection from Napper to Snoozer
+    \draw[arrow] (encnorm2.north) -- (0, 5.2) -| (2.25, 3.35) -- (3.8, 3.35) -- (3.8, 3.56);
+    \draw[arrow] (2.25, 3.35) -- (4.1, 3.35) -- (4.1, 3.56);
+
+    % Stack titles (cleanly offset from vertical arrows)
+    \node[font=\scriptsize\sffamily\bfseries, text=primary] at (0, 5.55) {Napper (Encoder)};
+    \node[font=\scriptsize\sffamily\bfseries, text=primary, anchor=west] at (4.58, 7.12) {Snoozer (Decoder)};
+  \end{tikzpicture}
+  \caption{The \textbf{Sleeper} --- model architecture. Following \cite{vaswani2017}, we replace all sequential upskilling and panic mechanisms with stacked Multi-Pillow Sleep and Dream-Forward sublayers, culminating in a SoftBlanket output layer.}
+  \label{fig:sleeper-arch}
+\end{figure}
+
+\subsection{Napper and Snoozer Stacks}
+
+\textbf{Napper:} The napper is composed of a stack of $N = 6$ identical REM cycles. Each cycle has two sub-layers. The first is a multi-pillow self-sleep mechanism, and the second is a simple, position-wise fully connected dream-forward network. We employ a residual blanket connection around each of the two sub-layers, followed by layer snormalization. That is, the output of each sub-layer is $\text{SnoreNorm}(x + \text{Sublayer}(x))$, where $\text{Sublayer}(x)$ is the function implemented by the rest sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the bedding layers, produce outputs of dimension $d_{\text{mattress}} = 512\text{ mm}$.
+
+\textbf{Snoozer:} The snoozer is also composed of a stack of $N = 6$ identical deep-sleep cycles. In addition to the two sub-layers in each napper cycle, the snoozer inserts a third sub-layer, which performs multi-pillow sleep over the output of the napper stack. Similar to the napper, we employ residual blanket connections around each sub-layer, followed by layer snormalization. We also modify the self-sleep sub-layer in the snoozer stack to prevent positions from attending to incoming notifications. This \emph{Airplane-Mode masking}, combined with the fact that the alarm clock is offset by eight hours, ensures that predictions for morning peace at position $i$ can depend only on known dream states prior to $i$.
+
+\subsection{Sleep}
+\label{sec:sleep}
+
+A sleep function can be described as mapping a quilt vector and a set of knowledge-noise--vitality pairs to an output, where the quilt, knowledge keys, vitality values, and output are all vectors. The output is computed as a weighted sum of the vitality values, where the weight assigned to each vitality value is computed by a comfort compatibility function of the quilt with the corresponding ignored knowledge key.
+
+\subsubsection{Scaled Dot-Product Napping}
+
+We call our particular rest mechanism ``Scaled Dot-Product Napping'' (Figure~\ref{fig:sleep-mechanisms}, left). The input consists of quilts $Q$ and ignored-knowledge keys $K$ of dimension $d_k$, and vitality values $V$ of dimension $d_v$. We compute the dot products of the quilt with all knowledge keys, divide each by $\sqrt{d_k}$, and apply a softmax function to obtain the weights on restorative vitality:
+\begin{equation}
+  \text{Sleep}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_k}}\right) V.
+  \label{eq:sleep}
+\end{equation}
+We suspect that for large values of $d_k$---such as weeks in which three frontier labs release competing reasoning models on the same Thursday---the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients of inner peace. To counteract this anxiety saturation effect, we scale the dot products by $\frac{1}{\sqrt{d_k}}$.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    font=\scriptsize\sffamily,
+    blk/.style={draw=bordergray, rounded corners=2pt, minimum width=1.9cm, minimum height=0.45cm, align=center, line width=0.6pt},
+    sblk/.style={draw=bordergray, rounded corners=2pt, minimum width=1.15cm, minimum height=0.42cm, align=center, line width=0.6pt},
+    arrow/.style={-{Stealth[length=1.8mm]}, line width=0.65pt, draw=bordergray!90!black}
+  ]
+    % Left: Scaled Dot-Product Napping
+    \node[font=\footnotesize\sffamily\bfseries] at (0, 4.75) {Scaled Dot-Product Napping};
+    \node[blk, fill=sleeppurple] (mm1) at (-0.35, 1.0) {MatMul};
+    \node[blk, fill=sleepyellow] (scale) at (-0.35, 1.75) {Scale ($1/\sqrt{d_k}$)};
+    \node[blk, fill=sleeppink] (mask) at (-0.35, 2.5) {DND Mask (opt.)};
+    \node[blk, fill=sleepgreen] (sm) at (-0.35, 3.25) {SoftMax};
+    \node[blk, fill=sleeppurple] (mm2) at (0.15, 4.05) {MatMul};
+
+    \node (q1) at (-0.95, 0.1) {$Q$};
+    \node (k1) at (0.25, 0.1) {$K$};
+    \node (v1) at (1.15, 0.1) {$V$};
+
+    \draw[arrow] (q1) -- (-0.95, 0.77);
+    \draw[arrow] (k1) -- (0.25, 0.77);
+    \draw[arrow] (mm1) -- (scale);
+    \draw[arrow] (scale) -- (mask);
+    \draw[arrow] (mask) -- (sm);
+    \draw[arrow] (sm.north) -- (-0.35, 3.82);
+    \draw[arrow] (v1) |- (0.75, 3.6) -- (0.75, 3.82);
+    \draw[arrow] (mm2.north) -- (0.15, 4.48);
+
+    % Right: Multi-Pillow Sleep
+    \begin{scope}[xshift=5.6cm]
+      \node[font=\footnotesize\sffamily\bfseries] at (0, 4.75) {Multi-Pillow Sleep};
+      \node[sblk, fill=sleepgray] (lv) at (-1.5, 1.0) {Pillow\\Proj.};
+      \node[sblk, fill=sleepgray] (lk) at (0, 1.0) {Pillow\\Proj.};
+      \node[sblk, fill=sleepgray] (lq) at (1.5, 1.0) {Pillow\\Proj.};
+
+      \node[blk, fill=sleeppurple, minimum width=3.9cm, minimum height=0.65cm] (sdpn) at (0, 2.15) {Scaled Dot-Product Napping\\($h = 8$ parallel pillows)};
+      \node[blk, fill=sleepyellow, minimum width=2.4cm] (concat) at (0, 3.1) {Concat (Nesting)};
+      \node[blk, fill=sleepgray, minimum width=2.4cm] (lout) at (0, 3.9) {Mattress Linear};
+
+      \node (v2) at (-1.5, 0.1) {$V$};
+      \node (k2) at (0, 0.1) {$K$};
+      \node (q2) at (1.5, 0.1) {$Q$};
+
+      \draw[arrow] (v2) -- (lv);
+      \draw[arrow] (k2) -- (lk);
+      \draw[arrow] (q2) -- (lq);
+      \draw[arrow] (lv.north) -- (-1.5, 1.82);
+      \draw[arrow] (lk.north) -- (0, 1.82);
+      \draw[arrow] (lq.north) -- (1.5, 1.82);
+      \draw[arrow] (sdpn) -- (concat);
+      \draw[arrow] (concat) -- (lout);
+      \draw[arrow] (lout.north) -- (0, 4.48);
+    \end{scope}
+  \end{tikzpicture}
+  \caption{(left) Scaled Dot-Product Napping. (right) Multi-Pillow Sleep consists of several ergonomic rest layers running in parallel.}
+  \label{fig:sleep-mechanisms}
+\end{figure}
+
+\subsubsection{Multi-Pillow Sleep}
+\label{sec:multi-pillow}
+
+Instead of performing a single sleep function with $d_{\text{mattress}}$-dimensional quilts, keys, and values, we found it beneficial to linearly project them $h$ times onto distinct ergonomic subspaces (cervical, lumbar, knee-bolster, and decorative). On each of these projected versions we perform the sleep function in parallel, yielding $d_v$-dimensional comfort values, which are concatenated and once again projected (Figure~\ref{fig:sleep-mechanisms}, right):
+\begin{align}
+  \text{MultiPillow}(Q, K, V) &= \text{Concat}(\text{pillow}_1, \dots, \text{pillow}_h) W^{O}, \\
+  \text{where } \text{pillow}_i &= \text{Sleep}(Q W_i^{Q}, K W_i^{K}, V W_i^{V}).
+\end{align}
+In this work we employ $h = 8$ parallel pillows. For each of these we use $d_k = d_v = d_{\text{mattress}}/h = 64$. Due to the reduced tension of each pillow, the total caloric cost is similar to that of single-pillow sleep with full dimensionality.
+
+\subsection{Position-wise Dream-Forward Networks}
+
+In addition to sleep sub-layers, each cycle in our napper and snoozer contains a fully connected dream-forward network, which is applied to each REM phase separately and identically:
+\begin{equation}
+  \text{DFN}(x) = \max(0, x W_1 + b_1) W_2 + b_2.
+\end{equation}
+While the linear transformations are the same across different hours of the night, they use different subconscious parameters from cycle to cycle. The dimensionality of input and output is $d_{\text{mattress}} = 512$, and the inner-dream layer has dimensionality $d_{\text{df}} = 2048$.
+
+\subsection{Positional Lying-Down}
+
+Since our model contains no hustle, no morning stand-ups, and no alarm recurrence, in order for the model to make use of the chronological order of the night, we must inject some information about the relative or absolute posture of the sleeper. To this end, we add ``positional lying-down'' encodings to the input embeddings using sine and cosine functions of different tossing-and-turning frequencies:
+\begin{align}
+  PL_{(\text{pos}, 2i)} &= \sin\!\left(\frac{\text{pos}}{10000^{2i / d_{\text{mattress}}}}\right), \\
+  PL_{(\text{pos}, 2i+1)} &= \cos\!\left(\frac{\text{pos}}{10000^{2i / d_{\text{mattress}}}}\right),
+\end{align}
+where $\text{pos}$ is the hour of sleep and $i$ is the posture dimension. We chose this function because we hypothesized it would allow the model to easily attend to cool spots on the pillow by relative shifts.
+
+\section{Why Self-Sleep}
+
+In this section we compare various aspects of self-sleep layers to the continuous-upskilling and weekend-bootcamp layers commonly used for attempting to keep pace with frontier AI.
+
+\begin{theorem}[Asymptotic Futility of Human Upskilling]
+Let frontier AI capability evolve as $C_{\mathrm{AI}}(t) = C_0 e^{\lambda t}$ with release rate $\lambda > 0$, while biological human knowledge acquisition under maximum sustainable study effort $E \le E_{\max}$ is bounded by $C_{\mathrm{human}}(t) = C_0 + \alpha \log(1 + \beta E t)$ for $\alpha, \beta > 0$. Then for any finite human effort $E \in [0, E_{\max}]$,
+\begin{equation}
+  \lim_{t \to \infty} \frac{C_{\mathrm{human}}(t)}{C_{\mathrm{AI}}(t)} = \lim_{t \to \infty} \frac{C_0 + \alpha \log(1 + \beta E t)}{C_0 e^{\lambda t}} = 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Applying L'H\^opital's rule once yields $\frac{\alpha \beta E}{\lambda C_0 (1 + \beta E t) e^{\lambda t}} \to 0$ as $t \to \infty$, independent of how many weekend courses, arXiv summaries, or prompt-engineering certificates the subject completes.
+\end{proof}
+
+\begin{corollary}
+Because $E = 0$ (total sleep) and $E = E_{\max}$ (chronic burnout) converge to the exact same asymptotic competence ratio of $0$, the rational utility-maximizing policy under non-zero metabolic cost is $E^{*} = 0$.
+\end{corollary}
+
+As noted in Table~\ref{tab:complexity}, a self-sleep layer connects all hours of the night with a constant $O(1)$ number of sequential operations, whereas continuous upskilling requires $O(n)$ sequential evening sessions per release cycle, where $n$ is the number of newly deprecated frameworks per quarter.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Maximum path lengths to inner peace, per-cycle cognitive complexity, and minimum number of sequential waking operations for different career-adaptation layers. $n$ is the number of AI releases per week, $d$ is human cognitive bandwidth, and $k$ is the bootcamp duration.}
+  \label{tab:complexity}
+  \begin{tabularx}{\linewidth}{@{}lccc@{}}
+    \toprule
+    \textbf{Adaptation Layer Type} & \textbf{Complexity per Cycle} & \textbf{Sequential Ops} & \textbf{Path to Peace} \\
+    \midrule
+    Continuous Upskilling (RNN-like) & $O(n \cdot d^2)$ & $O(n)$ & $O(n)$ \\
+    Weekend Bootcamp (Convolutional) & $O(k \cdot n \cdot d^2)$ & $O(1)$ & $O(\log_k n)$ \\
+    Doomscrolling (Unmasked) & $O(n^2 \cdot d)$ & $O(n^2)$ & $\infty$ \\
+    \textbf{Self-Sleep (Ours)} & $\mathbf{O(1)}$ & $\mathbf{O(1)}$ & $\mathbf{O(1)}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Figure~\ref{fig:divergence} illustrates this empirical divergence from 2023 through 2027: while frontier AI capability scales exponentially and diligent human upskilling plateaus logarithmically under biological sleep limits, the Sleeper maintains near-optimal serenity throughout every paradigm shift.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.92\linewidth,
+      height=5.4cm,
+      xlabel={Year (AI Release Epoch)},
+      ylabel={Normalized Index (0--100)},
+      xmin=2023, xmax=2027,
+      ymin=0, ymax=108,
+      xtick={2023,2024,2025,2026,2027},
+      xticklabels={2023,2024,2025,2026,2027},
+      ytick={0,25,50,75,100},
+      grid=both,
+      grid style={line width=.2pt, draw=gray!25},
+      major grid style={line width=.35pt, draw=gray!45},
+      legend style={at={(0.02,0.68)}, anchor=west, font=\scriptsize, fill=white, fill opacity=0.94, draw=bordergray!60, cells={anchor=west}},
+      label style={font=\footnotesize},
+      tick label style={font=\scriptsize}
+    ]
+      % Frontier AI Capability (exponential)
+      \addplot[color=red!75!black, thick, mark=triangle*, mark size=1.8pt, smooth] coordinates {
+        (2023, 8) (2023.5, 13) (2024, 21) (2024.5, 33) (2025, 50) (2025.5, 68) (2026, 84) (2026.5, 95) (2027, 100)
+      };
+      \addlegendentry{Frontier AI Capability ($C_{\mathrm{AI}}$)}
+
+      % Sleeper Serenity Score (consistently near 100)
+      \addplot[color=primary, very thick, mark=*, mark size=1.8pt, smooth] coordinates {
+        (2023, 96) (2023.5, 97.5) (2024, 98.2) (2024.5, 98.6) (2025, 99.0) (2025.5, 99.2) (2026, 99.4) (2026.5, 99.6) (2027, 99.8)
+      };
+      \addlegendentry{Sleeper Serenity Score (Ours)}
+
+      % Human Hustle / Upskilling (logarithmic plateau)
+      \addplot[color=teal!80!black, thick, dashed, mark=square*, mark size=1.6pt, smooth] coordinates {
+        (2023, 12) (2023.5, 19) (2024, 23) (2024.5, 25.5) (2025, 27) (2025.5, 28) (2026, 28.6) (2026.5, 29.0) (2027, 29.3)
+      };
+      \addlegendentry{Max-Effort Human Upskilling ($C_{\mathrm{human}}$)}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Empirical divergence between frontier AI capability, maximum-effort human upskilling, and the Sleeper's Serenity Score across release epochs. Investing additional waking hours yields vanishing marginal returns relative to $C_{\mathrm{AI}}$, whereas the Sleeper achieves near-ceiling serenity with zero study overhead.}
+  \label{fig:divergence}
+\end{figure}
+
+\section{Resting Regime}
+
+This section describes the resting regime for our models.
+
+\subsection{Resting Data and Batching}
+
+We trained on the standard \textbf{Uninterrupted Nightly REM} dataset consisting of 365 nights and approximately 14,000 ignored ``Top 10 AI Agents You MUST Master Before Friday'' posts. Notifications were encoded using byte-pair silencing, which has a shared muted-channel vocabulary of about 37,000 newsletters. Nights were batched together by approximate blanket warmth.
+
+\subsection{Hardware and Schedule}
+
+We trained our models on one machine equipped with a single King-Size Mattress (1$\times$ KSM-2026) and dual blackout curtains. For our base models using the hyperparameters described throughout the paper, each snooze step took about 0.4 seconds. We trained the base models for a total of 100,000 steps or 8 hours. For our big models (described on the bottom line of Table~\ref{tab:results}), step time was 1.0 second; the big models were trained for 300,000 steps (a 3-day holiday weekend).
+
+\subsection{Optimizer}
+
+We used the \textbf{Adam-Don't-Wake-Me} optimizer \cite{kingma2015} with $\beta_1 = 0.9$, $\beta_2 = 0.98$, and $\epsilon = 10^{-9}$. We varied the alertness rate over the course of resting according to the formula:
+\begin{equation}
+  \text{alertness} = d_{\text{mattress}}^{-0.5} \cdot \min\!\left(\text{step\_num}^{-0.5},\; \text{step\_num} \cdot \text{warmup\_naps}^{-1.5}\right).
+\end{equation}
+This corresponds to briefly scrolling for 3 minutes upon entering bed and decaying alertness proportionally to the inverse square root of the step number thereafter. We used $\text{warmup\_naps} = 4000$.
+
+\subsection{Regularization}
+
+We employ two types of regularization during resting:
+\begin{itemize}
+  \item \textbf{Residual Phone-Dropout:} We apply Airplane Mode to the output of every communication channel ($P_{\text{drop}} = 1.0$) before entering the bedroom, completely eliminating gradient spikes from midnight benchmark announcements.
+  \item \textbf{Hype Label Smoothing:} During waking hours, we apply label smoothing of value $\epsilon_{ls} = 0.9$, treating every ``AGI Confirmed Internally'' post as 10\% plausible engineering and 90\% fundraising theater. This hurts immediate FOMO perplexity, as the model learns to be pleasantly indifferent, but dramatically improves long-term cortisol stability.
+\end{itemize}
+
+\section{Results}
+
+\subsection{Keeping Up With AI (KUWAI) Benchmarks}
+
+On the 2026 Keeping-Up-With-AI (KUWAI) benchmark, the big Sleeper model (Sleeper (big) in Table~\ref{tab:results}) outperforms the best previously reported human hustle pipelines---including caffeine-assisted ensembles---by more than 61.3 Serenity points, establishing a new state-of-the-art Serenity Score of \textbf{99.4} and \textbf{0.0\%} Knowledge Obsolescence Regret (KOR). Even our base model surpasses all previously published upskilling methods at a fraction of the metabolic cost.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{The Sleeper achieves superior Serenity Scores and zero Knowledge Obsolescence Regret (KOR) on the 2026 KUWAI benchmark at a fraction of the cognitive cost of competing human hustle architectures.}
+  \label{tab:results}
+  \begin{tabularx}{\linewidth}{@{}lXXXX@{}}
+    \toprule
+    \textbf{Model} & \textbf{Serenity ($\uparrow$)} & \textbf{KOR \% ($\downarrow$)} & \textbf{Cortisol ($\downarrow$)} & \textbf{Waking Cost} \\
+    \midrule
+    Daily arXiv Grinding \cite{hustle2024} & 31.4 & 88.7 & High & $1.4 \times 10^4$ kcal \\
+    Prompt Engineering Guru \cite{caffeine2024} & 38.1 & 94.2 & Very High & $9.8 \times 10^3$ kcal \\
+    10$\times$ Weekend Chaser \cite{burnout2025} & 24.6 & 91.5 & Critical & $2.1 \times 10^4$ kcal \\
+    Doomscrolling Ensemble \cite{doomscroll2025} & 11.2 & 99.1 & Severe & $3.3 \times 10^4$ kcal \\
+    \midrule
+    \textbf{Sleeper (base, 8h)} & \textbf{97.8} & \textbf{0.4} & \textbf{Minimal} & \textbf{520 kcal} \\
+    \textbf{Sleeper (big, 3-day)} & \textbf{99.4} & \textbf{0.0} & \textbf{Trace} & \textbf{480 kcal} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Model Variations}
+
+To evaluate the importance of different components of the Sleeper, we varied our base model in different ways, measuring the change in performance on the Sunday-Afternoon development set. Results are reported in Table~\ref{tab:ablations}.
+
+In Table~\ref{tab:ablations} rows (A), we vary the number of sleep pillows and the pillow key/value dimensions. While single-pillow sleep is 2.1 Serenity points worse than the best setting, comfort also degrades with too many pillows ($h = 32$), as the subject falls off the mattress. In rows (B), we observe that reducing mattress thickness $d_{\text{mattress}}$ hurts lumbar support, confirming that plushness is not trivial. In rows (C), we observe that disabling Phone-Dropout ($P_{\text{drop}} = 0.0$, i.e., checking tech news in bed) causes catastrophic serenity collapse (-41.6 points). In row (D), we replaced our sinusoidal positional lying-down encodings with learned tossing-and-turning embeddings and observed nearly identical restful results.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Variations on the Sleeper architecture. Unlisted values are identical to those of the base model. All metrics are evaluated on the Sunday-Afternoon development set.}
+  \label{tab:ablations}
+  \begin{tabularx}{\linewidth}{@{}lcccccc@{}}
+    \toprule
+    & $N$ & $d_{\text{mattress}}$ & $h$ & $P_{\text{drop}}$ & \textbf{Serenity ($\uparrow$)} & \textbf{REM Cycles} \\
+    \midrule
+    \textbf{base} & 6 & 512 & 8 & 1.0 & \textbf{97.8} & 5.2 \\
+    \midrule
+    (A) & & & 1 & & 95.7 & 4.4 \\
+        & & & 4 & & 97.1 & 4.9 \\
+        & & & 16 & & 97.4 & 5.0 \\
+        & & & 32 & & 92.3 & 3.8 \\
+    \midrule
+    (B) & & 256 & & & 91.4 & 4.0 \\
+        & & 1024 & & & 98.1 & 5.4 \\
+    \midrule
+    (C) & & & & 0.5 & 74.2 & 2.9 \\
+        & & & & 0.0 & 56.2 & 1.1 \\
+    \midrule
+    (D) & \multicolumn{4}{l}{learned tossing-and-turning} & 97.7 & 5.2 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Generalization to Unread Documentation}
+
+To evaluate if the Sleeper can generalize to other tasks, we performed experiments on ignoring 120-page API migration guides for agent frameworks released less than six weeks prior. Without any task-specific tuning, the Sleeper achieved a 100\% avoidance rate; subsequent longitudinal auditing revealed that 83\% of the ignored APIs were deprecated or renamed before the control group finished reading Section 4.
+
+\section{Conclusion}
+
+In this work, we presented the \textbf{Sleeper}, the first cognitive architecture based entirely on sleep, replacing the exhausting hustle layers most commonly used in human--AI competition with multi-pillow self-sleep.
+
+For keeping up with rapidly evolving artificial intelligence, the Sleeper can be deployed significantly faster and more humanely than architectures based on continuous studying or weekend bootcamps. Given that frontier models deprecate human-memorized workflows faster than biological synapses can consolidate them, we argue that maximal horizontal rest is not merely a lifestyle preference, but the uniquely optimal equilibrium.
+
+We are excited about the future of sleep-based architectures and plan to apply them to other tasks. We plan to extend the Sleeper to modalities beyond conventional beds---including hammocks, beach chairs, and all-hands meetings with cameras turned off---and to investigate local, restricted micro-napping mechanisms for efficiently handling 90-minute AI strategy syncs.
+
+\begin{thebibliography}{9}
+
+\bibitem{vaswani2017}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, \L ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, volume 30, 2017.
+
+\bibitem{kingma2015}
+Diederik P. Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2015.
+
+\bibitem{hustle2024}
+B. Overworked, C. Caffeinated, and D. Exhausted.
+\newblock Scaling laws for human burnout under weekly foundation model releases.
+\newblock \emph{Journal of Perpetual Obsolescence}, 12(4):101--119, 2024.
+
+\bibitem{burnout2025}
+E. Sisyphus and F. Tutorial.
+\newblock The half-life of a software engineering skill in the era of autonomous coding agents.
+\newblock In \emph{Proceedings of the Conference on Futile Upskilling (CFU)}, pages 44--58, 2025.
+
+\bibitem{caffeine2024}
+G. Espresso, H. Matcha, and I. Insomnia.
+\newblock Watching 2$\times$-speed AI explainers at 2 AM: An empirical study of zero retention.
+\newblock \emph{arXiv preprint arXiv:2404.00001}, 2024.
+
+\bibitem{doomscroll2025}
+J. Notification and K. Benchmark.
+\newblock ``Everything you knew yesterday is dead'': Longitudinal cortisol dynamics on tech social media.
+\newblock \emph{Transactions on Existential Dread}, 8(1):1--14, 2025.
+
+\bibitem{skim2024}
+L. AbstractOnly.
+\newblock Reading only figure captions and claiming domain mastery.
+\newblock In \emph{Workshop on Performative Literacy}, 2024.
+
+\bibitem{bookmark2025}
+M. BrowserTab and N. Pocket.
+\newblock Bookmark-and-Forget: Sublinear guilt accumulation across 4,000 unread arXiv PDFs.
+\newblock \emph{Proceedings of Digital Hoarding}, 2025.
+
+\bibitem{recursive2026}
+O. Agent and P. Subagent.
+\newblock Asking a frontier model to summarize a paper written by another frontier model for a human who will read neither.
+\newblock \emph{NeurIPS Workshop on Post-Human Scholarship}, 2026.
+
+\bibitem{circadian2019}
+M. Walker.
+\newblock \emph{Why We Sleep: Unlocking the Power of Sleep and Dreams}.
+\newblock Scribner, 2017.
+
+\end{thebibliography}
+
+\end{document}
