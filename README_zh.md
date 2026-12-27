@@ -4,7 +4,7 @@
 
 **一篇用最严谨的顶会论文格式，论证“AI 迭代太快、人类没必要再卷新知识”的认知架构研究**
 
-[English](README.md) · [**中文**](README_zh.md) · [阅读 PDF](sleep_is_all_you_need.pdf) · [LaTeX 源码](sleep_is_all_you_need.tex) · [MIT 协议](LICENSE)
+[English](README.md) · [**中文**](README_zh.md) · [阅读 PDF](sleep_is_all_you_need.pdf) · [LaTeX 源码](sleep_is_all_you_need.tex) · [MITNC-1.1 协议](LICENSE)
 
 *作者：**Joey Chen** — 水平计算与认知节能系 · 后努力智能研究院*
 

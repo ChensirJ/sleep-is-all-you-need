@@ -4,7 +4,7 @@
 
 **A Rigorous Cognitive Architecture for Doing Absolutely Nothing While AI Evolves Exponentially**
 
-[**English**](README.md) · [中文](README_zh.md) · [Read PDF](sleep_is_all_you_need.pdf) · [LaTeX Source](sleep_is_all_you_need.tex) · [MIT License](LICENSE)
+[**English**](README.md) · [中文](README_zh.md) · [Read PDF](sleep_is_all_you_need.pdf) · [LaTeX Source](sleep_is_all_you_need.tex) · [MITNC-1.1](LICENSE)
 
 *By **Joey Chen** — Department of Horizontal Computing & Cognitive Conservation*
 
@@ -93,3 +93,7 @@ If this paper saved you from buying another weekend AI bootcamp, consider starri
 <div align="center">
   <b>Star this repo before going to bed. Your future self (and cortisol levels) will thank you.</b>
 </div>
+
+## License scope
+
+MITNC-1.1 applies only to original project material that the project copyright holder has authority to relicense. Third-party material, dependencies, and assets remain subject to their respective licenses. See [LICENSE](LICENSE).
